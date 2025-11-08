@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "remixicon/fonts/remixicon.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+#root > div{
+    overflow: hidden !important;
+}
+
+#root .timerQuiz,
+#root .scorePlayer
+#root .bgtranparent{
+    background-color: rgba(0, 0, 0, 0.459) !important;
+}
+
+@keyframes progress {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+#root .animate-progress {
+    animation: progress 5s linear forwards;
+}
+
+header a:hover {
+    color: #603494;
+}
+
+/* soulignement animé */
+header a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 2px;
+  width: 100%;
+  background: #603494;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+header a:hover::after { transform: scaleX(1); }
+
+/* l’icône hérite de la couleur du lien */
+header a i {
+  font-size: 1.125rem; /* ~ text-lg */
+  line-height: 1;
+  color: currentColor;
+}
+
+.dashboard-link:hover{
+    background-color: #2f1849;
+}
+
+.signin-link:hover{
+    background-color: #603494;
+    color: #ffffff;
+}
+.signup-link:hover{
+    background-color: #2f1849;
+    color: #ffffff;
+}
+
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #919191;
+    border-bottom-color: #ffffff;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+    }
+
+    @keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
